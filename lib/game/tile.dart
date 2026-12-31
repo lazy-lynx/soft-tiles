@@ -30,3 +30,16 @@ bool isFree(Tile tile, List<Tile> tiles) {
 
   return !topBlocked && (!leftBlocked || !rightBlocked);
 }
+
+bool canMatch(Tile tile1, Tile tile2, List<Tile> tiles) {
+  if (tile1 == tile2 || tile1.removed || tile2.removed) return false;
+
+  final isFreeTile1 = isFree(tile1, tiles);
+  final isFreeTile2 = isFree(tile2, tiles);
+
+  if (isFreeTile1 && isFreeTile2) {
+    if (tile1.face == tile2.face) return true;
+  }
+
+  return false;
+}

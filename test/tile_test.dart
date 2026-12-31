@@ -48,4 +48,22 @@ void main() {
 
     expect(isFree(b, all), true);
   });
+
+  test('can match tiles', () {
+    final b1 = Tile(2, 0, 0, 'B');
+    final b2 = Tile(4, 0, 0, 'B');
+    final b3 = Tile(4, 0, 1, 'B');
+    final b4 = Tile(5, 0, 1, 'B');
+    final b5 = Tile(8, 0, 0, 'A');
+    final b6 = Tile(12, 0, 0, 'B');
+
+    final tiles = [b1, b2, b3, b4, b5, b6];
+
+    expect(canMatch(b1, b1, tiles), false);
+    expect(canMatch(b1, b2, tiles), false);
+    expect(canMatch(b2, b3, tiles), false);
+    expect(canMatch(b2, b4, tiles), false);
+    expect(canMatch(b2, b5, tiles), false);
+    expect(canMatch(b1, b6, tiles), true);
+  });
 }
