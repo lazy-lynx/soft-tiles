@@ -65,5 +65,9 @@ void main() {
     expect(canMatch(b2, b4, tiles), false);
     expect(canMatch(b2, b5, tiles), false);
     expect(canMatch(b1, b6, tiles), true);
+    expect(canMatch(b1, b5, tiles), false);
+
+    b1.removed = true;
+    expect(canMatch(b1, b6, tiles), false);
   });
 }
