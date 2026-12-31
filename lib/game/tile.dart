@@ -38,3 +38,7 @@ bool canMatch(Tile tile1, Tile tile2, List<Tile> tiles) {
       isFree(tile1, tiles) &&
       isFree(tile2, tiles);
 }
+
+List<Tile> freeTiles(List<Tile> tiles) {
+  return tiles.where((tile) => !tile.removed && isFree(tile, tiles)).toList();
+}

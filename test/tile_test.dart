@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soft_tiles/game/layout.dart';
 import 'package:soft_tiles/game/tile.dart';
 
 void main() {
@@ -69,5 +70,11 @@ void main() {
 
     b1.removed = true;
     expect(canMatch(b1, b6, tiles), false);
+  });
+
+  test('free tiles on small pyramid', () {
+    final tiles = [for (final p in smallPyramid) Tile(p.x, p.y, p.layer, '')];
+
+    expect(freeTiles(tiles).length, 8);
   });
 }
