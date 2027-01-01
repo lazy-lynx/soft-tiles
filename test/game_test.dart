@@ -21,4 +21,19 @@ void main() {
     game.tap(c);
     expect(game.selected, null);
   });
+
+  test('tapping a matching pair removes it', () {
+    final a1 = Tile(0, 0, 0, 'A');
+    final b = Tile(2, 0, 0, 'B');
+    final a2 = Tile(4, 0, 0, 'A');
+    final game = Game([a1, b, a2]);
+
+    game.tap(a1);
+    game.tap(a2);
+
+    expect(a1.removed, true);
+    expect(a2.removed, true);
+    expect(b.removed, false);
+    expect(game.selected, null);
+  });
 }

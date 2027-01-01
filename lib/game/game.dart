@@ -12,6 +12,15 @@ class Game {
       selected = null;
       return;
     }
+
+    final first = selected;
+    if (first != null && canMatch(first, tile, tiles)) {
+      first.removed = true;
+      tile.removed = true;
+      selected = null;
+      return;
+    }
+
     selected = tile;
   }
 }
