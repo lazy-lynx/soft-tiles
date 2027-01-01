@@ -36,4 +36,26 @@ void main() {
     expect(b.removed, false);
     expect(game.selected, null);
   });
+
+  test('undo restores the last pair', () {
+    final a1 = Tile(0, 0, 0, 'A');
+    final a2 = Tile(2, 0, 0, 'A');
+    final game = Game([a1, a2]);
+
+    game.undo();
+
+    expect(game.history.isEmpty, true);
+
+    game.tap(a1);
+    game.tap(a2);
+
+    expect(game.history.length, 1);
+
+    game.undo();
+
+    expect(a1.removed, false);
+    expect(a2.removed, false);
+
+    expect(game.history.isEmpty, true);
+  });
 }
