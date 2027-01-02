@@ -82,4 +82,14 @@ void main() {
     expect(game.findMove(), null);
     expect(game.isStuck, true);
   });
+
+  test('game is stuck when a tile covers its match', () {
+    final bottom = Tile(0, 0, 0, 'A');
+    final top = Tile(0, 0, 1, 'A');
+    final game = Game([bottom, top]);
+
+    expect(game.findMove(), null);
+    expect(game.isWon, false);
+    expect(game.isStuck, true);
+  });
 }
