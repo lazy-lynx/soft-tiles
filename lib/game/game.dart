@@ -35,4 +35,20 @@ class Game {
     b.removed = false;
     selected = null;
   }
+
+  bool get isWon => tiles.every((tile) => tile.removed);
+
+  (Tile, Tile)? findMove() {
+    final free = freeTiles(tiles);
+
+    for (var i = 0; i < free.length; i++) {
+      for (var j = i + 1; j < free.length; j++) {
+        if (!free[i].removed && !free[j].removed) return (free[i], free[j]);
+      }
+    }
+
+    return null;
+  }
+
+  bool get isStuck => !isWon && findMove() == null;
 }

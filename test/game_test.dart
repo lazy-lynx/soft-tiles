@@ -58,4 +58,29 @@ void main() {
 
     expect(game.history.isEmpty, true);
   });
+
+  test('game is won when all tiles are removed', () {
+    final a1 = Tile(0, 0, 0, 'A');
+    final a2 = Tile(2, 0, 0, 'A');
+    final game = Game([a1, a2]);
+
+    expect(game.isWon, false);
+    expect(game.isStuck, false);
+
+    game.tap(a1);
+    game.tap(a2);
+
+    expect(game.isWon, true);
+    expect(game.isStuck, false);
+  });
+
+  test('game is stuck when no moves are left', () {
+    final bottom = Tile(0, 0, 0, 'A');
+    final top = Tile(0, 0, 1, 'A');
+    final game = Game([bottom, top]);
+
+    expect(game.findMove(), null);
+    expect(game.isWon, false);
+    expect(game.isStuck, true);
+  });
 }
