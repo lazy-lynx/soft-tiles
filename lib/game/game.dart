@@ -43,7 +43,7 @@ class Game {
 
     for (var i = 0; i < free.length; i++) {
       for (var j = i + 1; j < free.length; j++) {
-        if (!free[i].removed && !free[j].removed) return (free[i], free[j]);
+        if (canMatch(free[i], free[j], tiles)) return (free[i], free[j]);
       }
     }
 

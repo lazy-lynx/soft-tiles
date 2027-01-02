@@ -74,13 +74,12 @@ void main() {
     expect(game.isStuck, false);
   });
 
-  test('game is stuck when no moves are left', () {
-    final bottom = Tile(0, 0, 0, 'A');
-    final top = Tile(0, 0, 1, 'A');
-    final game = Game([bottom, top]);
+  test('game is stuck when free tiles do not match', () {
+    final a = Tile(0, 0, 0, 'A');
+    final b = Tile(2, 0, 0, 'B');
+    final game = Game([a, b]);
 
     expect(game.findMove(), null);
-    expect(game.isWon, false);
     expect(game.isStuck, true);
   });
 }
